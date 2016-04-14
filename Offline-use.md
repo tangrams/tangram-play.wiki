@@ -1,0 +1,3 @@
+- Fonts. Normally it requests Google Fonts. If you need local fonts, install them on your machine from `data/fonts` folder.
+- Vector tiles. ???
+- External images and examples. ???
