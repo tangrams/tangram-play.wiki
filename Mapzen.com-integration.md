@@ -22,10 +22,10 @@ https://dev.mapzen.com/api/uploads?app=play
 
 (Must be logged in to view)
 
-No uploads: 
+No uploads - empty array: 
 ```json
 {
-    uploads: [ ]
+    "uploads": [ ]
 }
 ```
 
