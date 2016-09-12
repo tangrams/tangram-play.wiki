@@ -109,6 +109,12 @@ Thrown by [`scene.js`](https://github.com/tangrams/tangram/blob/master/src/scene
 
 There are other errors and warnings that occur that Tangram does not catch (or is responsible for catching). In Tangram Play these errors and warnings should be collected and expressed in the same way since the user does not need to know what the source of the error is.
 
+## Handling errors
+
+When Tangram hits an error, the remainder of the scene is no longer processed. It falls back to the last known good configuration if any, and displays that instead. In Tangram Play, this effect could occur: on a `scene_import` error, Tangram throws an error. If uncaught and undisplayed, the end user will not believe anything is wrong. When the user then does another stylistic change, e.g. update a color, Tangram will not update, having already failed on the import, and instead falling back to the scene configuration without the color change. This is exactly the scenario as described in [issue #391](https://github.com/tangrams/tangram-play/issues/391).
+
+If a map stops displaying for any reason, we need to indicate in the UI that Tangram is not updating, and indicate the reason why and (if possible) the location at which the error occurred so that the user can correct it.
+
 ## To do
 
 When do we stop updating? Errors are not recoverable; how do we recover from them?
