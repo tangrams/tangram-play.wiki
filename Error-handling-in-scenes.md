@@ -113,7 +113,7 @@ There are other errors and warnings that occur that Tangram does not catch (or i
 
 When Tangram hits an error, the remainder of the scene is no longer processed. It falls back to the last known good configuration if any, and displays that instead. In Tangram Play, this effect could occur: on a `scene_import` error, Tangram throws an error. If uncaught and undisplayed, the end user will not believe anything is wrong. When the user then does another stylistic change, e.g. update a color, Tangram will not update, having already failed on the import, and instead falling back to the scene configuration without the color change. This is exactly the scenario as described in [issue #391](https://github.com/tangrams/tangram-play/issues/391).
 
-If a map stops displaying for any reason, we need to indicate in the UI that Tangram is not updating, and indicate the reason why and (if possible) the location at which the error occurred so that the user can correct it.
+Since we cannot (now) selectively tell Tangram to update a map but ignore bad imports, we need to indicate to the user that Tangram has stopped rendering updates, and that the error must be corrected before Tangram updates again.
 
 ## To do
 
