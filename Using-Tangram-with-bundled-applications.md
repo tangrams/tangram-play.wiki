@@ -71,7 +71,7 @@ If you import Tangram, remember to shim it in your build process.
 
 ## Using React
 
-You can wrap a `<div>` element for Leaflet inside of a React component if you wish. In the spirit of Tangram's [`simple-demo`](https://github.com/tangrams/simple-demo) repository, here is the simplest React component you can write to initialize Tangram:
+You can wrap a `<div>` element for Leaflet inside of a React component if you wish. In the spirit of Tangram's [`simple-demo`](https://github.com/tangrams/simple-demo) repository, here is the simplest React component you can write to initialize a Leaflet map with Tangram:
 
 ```js
 import React from 'react';
