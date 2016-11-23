@@ -102,4 +102,6 @@ export default LeafletMap;
 
 This component can be incorporated into your React application normally. (Make sure you've also added Leaflet's stylesheet and styles for giving your map a size and position somewhere in your application.)
 
+The problem about this is that it may not seem very React-like. And it's not. Leaflet will continue to manage its own DOM and state, so if other parts of your application need Leaflet to respond to a state change, you will need to add additional code to handle this. Similarly, interacting with Leaflet UI will not report state changes in your map back to your application unless you add your own handlers for this as well. You can check out [`react-leaflet`](https://github.com/PaulLeCam/react-leaflet) for one solution to this problem.
+
 
