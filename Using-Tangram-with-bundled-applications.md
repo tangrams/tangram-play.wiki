@@ -8,31 +8,34 @@ The short story is that **Tangram is not a bundle-able module** because of the w
 
 As far as we know, there is no workaround for this.
 
-The best place to put it is before loading or running any bundled script that calls for Tangram. The result is that the `Tangram` object will already be in the browser's global scope by the time your bundled script is run.
+The best place to put it is before loading or running any bundled script that calls for Tangram. The result is that the `Tangram` object will already be in the browser's global scope by the time your bundled application script is run:
 
-## A note about Leaflet
+```js
+/* global Tangram */
+var layer = Tangram.leafletLayer({ scene: url });
+```
+
+**Remember this: Tangram is only available globally.**
+
+## You should continue to import Leaflet
 
 Leaflet is a bundleable module. It adheres to the [Universal Module Definition (UMD)](https://github.com/umdjs/umd), a superset of module bundling patterns that includes [Asynchronous Module Definition (AMD)](https://github.com/amdjs/amdjs-api/wiki/AMD) (used by [RequireJS](http://requirejs.org/docs/whyamd.html)) and [CommonJS](http://www.commonjs.org/) (used by Node.js, Browserify, and Webpack). This distinction is not important right now, but some of these names will come up later.
 
-The bottom line is that we would recommend that you continue to import Leaflet as a module if this is the development pattern you already use:
+We recommend that you continue to import Leaflet as a module if this is the development pattern you already use:
 
 ```js
 var L = require('leaflet');
 ```
 
-You do not need to load Leaflet before loading Tangram, since Tangram will only look for Leaflet's `L` when the Tangram layer is [initialized](https://mapzen.com/documentation/tangram/Javascript-API/#scene):
+You do not need to manage the load order of Leaflet and Tangram libraries, you only need to make sure both have loaded by the time your application script [initializes Tangram](https://mapzen.com/documentation/tangram/Javascript-API/#scene).
 
-```js
-/* global Tangram */
-var layer = Tangram.leafletLayer({ scene: url });
-// --> Expects `L` to be available globally.
-```
-
-What is actually happening when you require Leaflet inside a module is that Leaflet automatically exposes the `L` object globally as well. Tangram, which exists globally, therefore looks for `window.L`. It is not actually aware of `L` in the local (module) scope.
+Under the hood, when Leaflet is imported, it automatically exposes the `L` object globally as well. Tangram, which exists globally, therefore looks for `window.L`. It is not actually aware of `L` in the local (module) scope.
 
 ## Shimming Tangram for Browserify
 
-A common practice is to "shim" non-CommonJS-compatible modules so that all dependencies are declared in the same way. This also provides one future-proof advantage: should the shimmed modules ever become compatible for bundling, one only needs to remove the shim.
+A common practice is to "shim" non-CommonJS-compatible modules so that all dependencies are declared in the same way. Doing so can make your code easier to understand, since you make it clear what libraries your module depends on. This also provides one future-proof advantage: should the shimmed modules ever become compatible for bundling, one only needs to remove the shim.
+
+Shimming Tangram is not technically required. Recall that Tangram is already global; you do not need to `require()` it inside a module if you do not wish to.
 
 ```js
 var L = require('leaflet');
@@ -51,11 +54,9 @@ In short, you will need to include this entry in your application's `package.jso
 
 Next, you will need to include `browserify-shim` in Browserify's transform options. This is usually also done inside `package.json` ([documentation](https://github.com/thlorenz/browserify-shim#2-register-browserify-shim-as-a-transform-with-browserify)), but can vary based on what flavor of build process you prefer, so I will not go into further details here.
 
-Shimming Tangram is not technically required. Recall that Tangram is already global; you do not need to declare this dependency inside a module if you do not wish to.
-
 ## Shimming Tangram for Webpack
 
-TODO
+If your bundling environment is based on Webpack, you will also need to specify a shim for Webpack.
 
 ## Using ES6 / ES2015
 
