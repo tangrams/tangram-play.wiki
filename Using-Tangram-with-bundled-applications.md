@@ -8,7 +8,7 @@ The short story is that **Tangram is not a bundle-able module** because of the w
 
 As far as we know, there is no workaround for this.
 
-The best place to put it is before loading or running any bundled script that calls for Tangram. The result is that the `Tangram` object will always reside in the browser's global scope and should be present by the time your bundled script is run.
+The best place to put it is before loading or running any bundled script that calls for Tangram. The result is that the `Tangram` object will already be in the browser's global scope by the time your bundled script is run.
 
 ## A note about Leaflet
 
@@ -20,14 +20,15 @@ The bottom line is that we would recommend that you continue to import Leaflet a
 var L = require('leaflet');
 ```
 
-You do not need to load Leaflet's scripts before loading Tangram, since Tangram will only look for Leaflet's `L` when the Tangram layer is [initialized](https://mapzen.com/documentation/tangram/Javascript-API/#scene):
+You do not need to load Leaflet before loading Tangram, since Tangram will only look for Leaflet's `L` when the Tangram layer is [initialized](https://mapzen.com/documentation/tangram/Javascript-API/#scene):
 
 ```js
+/* global Tangram */
 var layer = Tangram.leafletLayer({ scene: url });
 // --> Expects `L` to be available globally.
 ```
 
-What is actually happening when you require Leaflet inside a module is that Leaflet automatically exposes the `L` object globally as well. Tangram, which exists globally, therefore looks for `window.L`. It is not actually aware of the local context.
+What is actually happening when you require Leaflet inside a module is that Leaflet automatically exposes the `L` object globally as well. Tangram, which exists globally, therefore looks for `window.L`. It is not actually aware of `L` in the local (module) scope.
 
 ## Shimming Tangram for Browserify
 
@@ -48,7 +49,7 @@ In short, you will need to include this entry in your application's `package.jso
 }
 ```
 
-Next, you will need to include `browserify-shim` in Browserify's transform options. This is usually also done inside `package.json` ([documentation](https://github.com/thlorenz/browserify-shim#2-register-browserify-shim-as-a-transform-with-browserify)), but can vary based on the flavor of build process you prefer, so I will not go into further details here.
+Next, you will need to include `browserify-shim` in Browserify's transform options. This is usually also done inside `package.json` ([documentation](https://github.com/thlorenz/browserify-shim#2-register-browserify-shim-as-a-transform-with-browserify)), but can vary based on what flavor of build process you prefer, so I will not go into further details here.
 
 Shimming Tangram is not technically required. Recall that Tangram is already global; you do not need to declare this dependency inside a module if you do not wish to.
 
@@ -65,4 +66,4 @@ import L from 'leaflet';
 import Tangram from 'tangram'; 
 ```
 
-Again, remember to shim Tangram in your build process for the import to succeed. (And, again, you do not need to do this if you are okay with dec
+Again, remember to shim Tangram in your build process for the import to succeed. (And, again, this is not required.)
