@@ -104,4 +104,35 @@ This component can be incorporated into your React application normally. (Make s
 
 The problem about this is that it's merely a wrapper around Leaflet and it may not seem very React-like. And it's not. Leaflet will continue to manage its own DOM and state, so if other parts of your application need Leaflet to respond to a state change, you will need to add additional code to handle this. Similarly, interacting with Leaflet UI will not report state changes in your map back to your application unless you add your own handlers for this as well. You can check out [`react-leaflet`](https://github.com/PaulLeCam/react-leaflet) for one solution to this problem.
 
+### react-leaflet
 
+At the time of this writing this is still a very new library. It has recently been upgraded to work with Leaflet v1.
+
+Here's the simplest way to add Tangram to a map initialized with react-leaflet:
+
+```js
+import React from 'react';
+import { Map } from 'react-leaflet';
+import Tangram from 'tangram';
+
+class LeafletMap extends React.Component {
+  componentDidMount () {
+    const layer = Tangram.leafletLayer({
+       scene: 'https://mapzen.com/carto/bubble-wrap-style/bubble-wrap.yaml',
+       attribution: '<a href="https://mapzen.com/tangram">Tangram</a> | &copy; OSM contributors | <a href="https://mapzen.com/">Mapzen</a>'
+    });
+
+    layer.addTo(this.map.leafletElement);
+  }
+
+  render () {
+    return (
+      <Map center={[40.70532, -74.00976]} zoom={15} ref={(ref) => { this.map = ref }} />
+    );
+  }
+}
+
+export default LeafletMap;
+```
+
+Because map state like position and zoom are props, you can then control the map view using a React data flow.
