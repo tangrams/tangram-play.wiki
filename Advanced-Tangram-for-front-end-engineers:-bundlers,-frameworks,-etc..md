@@ -135,4 +135,7 @@ class LeafletMap extends React.Component {
 export default LeafletMap;
 ```
 
-Because map state like position and zoom are props, you can then control the map view using a React data flow.
+Things to test:
+
+1. Because map state like position and zoom are props, you should be able to control the map view using a React data flow. How does re-rendering happen? Does it rebuild Leaflet or does it call the appropriate Leaflet methods for adjusting state?
+2. Props on `<Map>` do not update dynamically when you interact with the map directly (like panning or zooming). So is the best way to read from map state using the reference to the Leaflet instance?
