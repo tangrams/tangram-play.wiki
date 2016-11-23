@@ -100,6 +100,6 @@ class LeafletMap extends React.Component {
 export default LeafletMap;
 ```
 
-This component can be used anywhere in your a(Make sure you've also added Leaflet's stylesheet and styles for giving your map a size and position somewhere in your application.)
+This component can be incorporated into your React application normally. (Make sure you've also added Leaflet's stylesheet and styles for giving your map a size and position somewhere in your application.)
 
 
