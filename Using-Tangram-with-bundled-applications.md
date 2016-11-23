@@ -56,15 +56,50 @@ Next, you will need to include `browserify-shim` in Browserify's transform optio
 
 ## Shimming Tangram for Webpack
 
-If your bundling environment is based on Webpack, you will also need to specify a shim for Webpack.
+If your bundling environment is based on Webpack, you will also need to specify a shim if you choose to import Tangram. (TODO: how to do this?)
 
 ## Using ES6 / ES2015
 
-If you transpile ES6 (aka ES2015) using something like Babel, the `import` statement is fundamentally similar to the `require()` statement.
+If you write ES6 (aka ES2015), the `import` statement is fundamentally similar to the `require()` statement.
 
 ```js
 import L from 'leaflet';
-import Tangram from 'tangram'; 
+import Tangram from 'tangram'; // Optional
 ```
 
-Again, remember to shim Tangram in your build process for the import to succeed. (And, again, this is not required.)
+If you import Tangram, remember to shim it in your build process.
+
+## Using React
+
+You can wrap a `<div>` element for Leaflet inside of a React component if you wish. In the spirit of Tangram's [`simple-demo`](https://github.com/tangrams/simple-demo) repository, here is the simplest React component you can write to initialize Tangram:
+
+```js
+import React from 'react';
+import L from 'leaflet';
+import Tangram from 'tangram';
+
+class LeafletMap extends React.Component {
+  componentDidMount () {
+    const map = L.map(this.mapEl);
+    const layer = Tangram.leafletLayer({
+       scene: 'https://mapzen.com/carto/bubble-wrap-style/bubble-wrap.yaml',
+       attribution: '<a href="https://mapzen.com/tangram">Tangram</a> | &copy; OSM contributors | <a href="https://mapzen.com/">Mapzen</a>'
+    });
+    layer.addTo(map);
+
+    map.setView([40.70531887544228, -74.00976419448853], 15);
+  }
+
+  render () {
+    return (
+      <div ref={(ref) => {this.mapEl = ref }} />
+    );
+  }
+}
+
+export default LeafletMap;
+```
+
+This component can be used anywhere in your a(Make sure you've also added Leaflet's stylesheet and styles for giving your map a size and position somewhere in your application.)
+
+
