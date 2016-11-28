@@ -37,6 +37,8 @@ A common practice is to "shim" non-CommonJS-compatible modules so that all depen
 
 Shimming Tangram is not technically required. Recall that Tangram is already global; you do not need to `require()` it inside a module if you do not wish to.
 
+However! If you try to, there is a gotcha.
+
 ```js
 var L = require('leaflet');
 var Tangram = require('tangram'); // This won't load.
