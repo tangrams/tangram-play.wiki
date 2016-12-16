@@ -6,7 +6,7 @@ The short story is that **Tangram is not a bundle-able module** because of the w
 <script src="https://mapzen.com/tangram/tangram.min.js"></script>
 ```
 
-As far as we know, there is no workaround for this. We want to make Tangram bundle-able in the future and you can follow along with progress [in this issue](https://github.com/tangrams/tangram/issues/252)
+As far as we know, there is no workaround for this. We want to make Tangram bundle-able in the future and you can follow along with progress [in this issue](https://github.com/tangrams/tangram/issues/252).
 
 The best place to put it is before loading or running any bundled script that calls for Tangram. The result is that the `Tangram` object will already be in the browser's global scope by the time your bundled application script is run:
 
