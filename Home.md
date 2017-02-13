@@ -10,6 +10,10 @@ Welcome to the Tangram Play wiki!
   - [ ] Update the version number at `package.json`
   - [ ] Update the internal version number at `version.json`
   - [ ] Update the public-facing changelog (see below)
+- Process for updating the release and deploying it:
+  - [ ] Tag the release with `git tag release-vX.X.X`
+  - [ ] Push tags with `git push origin --tags`
+  - [ ] Watch progress on Circle.CI!
 
 ### There is a staging server
 
