@@ -7,6 +7,8 @@ Welcome to the Tangram Play wiki!
 - Request a review from another maintainer. Pull requests will require at least one approval to merge. Project administrators can override this.
 - The code on `master` will be deployed to production when a commit is tagged in the format of `release-vX.X.X` where `X.X.X` is a semver-compatible version number. Project maintainers can mark a release at their discretion. Production code should be deployed early in the week and early enough in the day that bugs and problems can be addressed during the workday. “Patch day” does not have to be rigid (especially for important bug fixes) but it helps to not have surprises.
 - A short, incomplete checklist of items before cutting a release:
+  - [ ] Run `yarn upgrade` locally to sync `yarn.lock` with updates to `package.json` (can be updated via Greenkeeper.io)
+  - [ ] Smoke check the updated build on staging
   - [ ] Update the version number at `package.json`
   - [ ] Update the internal version number at `version.json`
   - [ ] Update the public-facing changelog (see below)
