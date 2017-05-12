@@ -11,7 +11,7 @@ var L = require('leaflet');
 var Tangram = require('tangram');
 ```
 
-Here is [a minimal boilerplate example of using Tangram with Browserify](https://github.com/tangrams/browserify-tangram-boilerplate)
+Here is [a minimal boilerplate example of using Tangram with Browserify](https://github.com/tangrams/browserify-tangram-boilerplate).
 
 ## Using ES6 / ES2015
 
