@@ -4,7 +4,14 @@ As of [Tangram v0.12.0](https://github.com/tangrams/tangram/releases/tag/v0.12.0
 
 ## Browserify with Tangram
 
-With [Browserify](http://browserify.org/), you can `require('tangram')` as you would any other module. Here is a minimal boilerplate example of using Tangram with Browserify. https://github.com/tangrams/browserify-tangram-boilerplate
+With [Browserify](http://browserify.org/), you can `require('tangram')` as you would any other module.
+
+```js
+var L = require('leaflet');
+var Tangram = require('tangram');
+```
+
+Here is [a minimal boilerplate example of using Tangram with Browserify](https://github.com/tangrams/browserify-tangram-boilerplate)
 
 ## Using ES6 / ES2015
 
