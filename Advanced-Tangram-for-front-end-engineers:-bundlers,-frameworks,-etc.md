@@ -2,6 +2,9 @@ This is a page documenting Tangram's usage in more advanced JavaScript developme
 
 As of [Tangram v0.12.0](https://github.com/tangrams/tangram/releases/tag/v0.12.0), Tangram is bundle-able. To use older versions of Tangram with JavaScript bundling workflows, see the appendix below.
 
+## Browserify with Tangram
+
+With [Browserify](http://browserify.org/), you can `require('tangram')` as you would any other module. Here is a minimal boilerplate example of using Tangram with Browserify. https://github.com/tangrams/browserify-tangram-boilerplate
 
 ## Using ES6 / ES2015
 
@@ -9,10 +12,8 @@ If you write ES6 (aka ES2015), the `import` statement is fundamentally similar t
 
 ```js
 import L from 'leaflet';
-import Tangram from 'tangram'; // Optional
+import Tangram from 'tangram';
 ```
-
-If you import Tangram, remember to shim it in your build process.
 
 ## Using React
 
