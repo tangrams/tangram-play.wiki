@@ -113,20 +113,15 @@ var layer = Tangram.leafletLayer({ scene: url });
 
 ## Shimming Tangram for Browserify
 
-A common practice is to "shim" non-CommonJS-compatible modules so that all dependencies are declared in the same way. Doing so can make your code easier to understand, since you make it clear what libraries your module depends on. This also provides one future-proof advantage: should the shimmed modules ever become compatible for bundling, one only needs to remove the shim.
-
-Shimming Tangram is not technically required. Recall that Tangram is already global; you do not need to `require()` it inside a module if you do not wish to.
-
-However! If you try to, there is a gotcha.
+A common practice is to "shim" non-CommonJS-compatible modules so that all dependencies are declared in the same way. Doing so can make your code easier to understand, since you make it clear what libraries your module depends on. This can also prepare you for the future: when you upgrade to Tangram v0.12.0, you can remove the shim.
 
 ```js
 var L = require('leaflet');
-var Tangram = require('tangram'); // This won't load.
+var Tangram = require('tangram'); // It looks like a local require(), but Tangram is still a global.
 ```
 
-Since Tangram is not bundleable, `require()`ing Tangram is this way will fail. You will need [browserify-shim](https://github.com/thlorenz/browserify-shim), which will "shim" the `require()` statement such that the local reference will correctly point to the global reference for Tangram. (See [documentation](https://github.com/thlorenz/browserify-shim/tree/master/examples/dependency-with-global).)
-
-In short, you will need to include this entry in your application's `package.json` file:
+Next, you will need [browserify-shim](https://github.com/thlorenz/browserify-shim), which will "shim" the `require()` statement such that the local reference will correctly point to the global reference for Tangram. (See [documentation](https://github.com/thlorenz/browserify-shim/tree/master/examples/dependency-with-global). 
+Include this entry in your application's `package.json` file:
 
 ```json
 "browserify-shim": {
@@ -134,7 +129,7 @@ In short, you will need to include this entry in your application's `package.jso
 }
 ```
 
-Next, you will need to include `browserify-shim` in Browserify's transform options. This is usually also done inside `package.json` ([documentation](https://github.com/thlorenz/browserify-shim#2-register-browserify-shim-as-a-transform-with-browserify)), but can vary based on what flavor of build process you prefer, so I will not go into further details here.
+Finally, you will need to include `browserify-shim` in Browserify's transform options. This is usually also done inside `package.json` ([documentation](https://github.com/thlorenz/browserify-shim#2-register-browserify-shim-as-a-transform-with-browserify)), but can vary based on what flavor of build process you prefer, so I will not go into further details here.
 
 ## Shimming Tangram for Webpack
 
