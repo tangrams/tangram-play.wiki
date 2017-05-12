@@ -111,7 +111,7 @@ var L = require('leaflet');
 var layer = Tangram.leafletLayer({ scene: url });
 ```
 
-## Shimming Tangram for Browserify
+### Shimming Tangram for Browserify
 
 A common practice is to "shim" non-CommonJS-compatible modules so that all dependencies are declared in the same way. Doing so can make your code easier to understand, since you make it clear what libraries your module depends on. This can also prepare you for the future: when you upgrade to Tangram v0.12.0, you can remove the shim.
 
@@ -131,6 +131,6 @@ Include this entry in your application's `package.json` file:
 
 Finally, you will need to include `browserify-shim` in Browserify's transform options. This is usually also done inside `package.json` ([documentation](https://github.com/thlorenz/browserify-shim#2-register-browserify-shim-as-a-transform-with-browserify)), but can vary based on what flavor of build process you prefer, so I will not go into further details here.
 
-## Shimming Tangram for Webpack
+### Shimming Tangram for Webpack
 
 If your bundling environment is based on Webpack, you will also need to specify a shim if you choose to import Tangram. (TODO: how to do this?)
