@@ -94,6 +94,15 @@ Things to test:
 2. Props on `<Map>` do not update dynamically when you interact with the map directly (like panning or zooming). So is the best way to read from map state using the reference to the Leaflet instance?
 
 
+## Using Webpack
+
+To bundle Tangram in Webpack, one workaround is required in `webpack.config.js`. You must tell Webpack not to parse the Tangram library using the noParse on Tangram. [Example](https://github.com/tangrams/react-webpack-tangram-boilerplate/blob/master/webpack.config.js#L15-L16)
+
+For versions of Tangram from 0.12.0 to 0.12.5, a second workaround is required for production bundling (when you optimize/minify). You must create a separate UglifyJS plugin configuration and turn off the comparisons option. [Example](https://github.com/tangrams/react-webpack-tangram-boilerplate/blob/0c055b3077f952ec266997086ff5b731e7e61514/webpack.config.js#L4-L17)
+
+For a fully working boilerplate setup with React and Webpack, look at this repository: https://github.com/tangrams/react-webpack-tangram-boilerplate/
+
+
 ## Appendix A: Tangram versions prior to v0.12.0
 
 Prior to v0.12.0, Tangram is not a bundle-able module because of the way it sends a copy of its own code to [web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers). Tangram must be reachable at a URL to do this, but inside of a JavaScript bundle (such as one produced via Browserify or Webpack) Tangram cannot access that copy of itself. You **must** include Tangram as a separate `<script>` tag inside of your HTML, before running any other bundled scripts that depend on Tangram.
