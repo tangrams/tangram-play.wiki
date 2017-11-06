@@ -102,6 +102,7 @@ For versions of Tangram from 0.12.0 to 0.12.5, a second workaround is required f
 
 For a fully working boilerplate setup with React and Webpack, look at this repository: https://github.com/tangrams/react-webpack-tangram-boilerplate/
 
+For a simpler bare-bones Webpack setup, look at this repository: https://github.com/tangrams/webpack-tangram-boilerplate/
 
 ## Appendix A: Tangram versions prior to v0.12.0
 
