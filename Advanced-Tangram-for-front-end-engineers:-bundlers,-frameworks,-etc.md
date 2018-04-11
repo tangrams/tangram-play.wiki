@@ -71,8 +71,19 @@ import Tangram from 'tangram';
 class LeafletMap extends React.Component {
   componentDidMount () {
     const layer = Tangram.leafletLayer({
-       scene: 'https://mapzen.com/carto/bubble-wrap-style/bubble-wrap.yaml',
-       attribution: '<a href="https://mapzen.com/tangram">Tangram</a> | &copy; OSM contributors | <a href="https://mapzen.com/">Mapzen</a>'
+      scene: {
+        import: [
+          'https://www.nextzen.org/carto/bubble-wrap-style/8/bubble-wrap-style.zip'
+        ],
+        sources: {
+          mapzen: {
+            url: 'https://tile.nextzen.org/tilezen/vector/v1/256/all/{z}/{x}/{y}.mvt',
+            url_params: {
+                api_key: 'YOUR-API-KEY'
+            }
+          }
+        }
+      }
     });
 
     layer.addTo(this.map.leafletElement);
@@ -87,6 +98,8 @@ class LeafletMap extends React.Component {
 
 export default LeafletMap;
 ```
+
+**Note:** by itself, the above code will not display a map because the resulting DOM element will not have the appropriate styles applied, as seen in the boilerplate.
 
 Things to test:
 
