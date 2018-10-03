@@ -1,4 +1,4 @@
-This is a page documenting Tangram's usage in more advanced JavaScript development environments. Read this if you are a developer used to bundling your libraries and modules with `require()`, or with ES6's `import` statement. (Neither of these are native functionality for current browsers, and require a combination of [Babel](https://babeljs.io/) + [Browserify](http://browserify.org/)/[Webpack](https://webpack.github.io/), or similar.)
+This page documents how to bundle Tangram with `require()` or ES6 `import` statements (using a combination of [Babel](https://babeljs.io/) + [Browserify](http://browserify.org/)/[Webpack](https://webpack.github.io/), or similar), as well as a basic example of [React](https://reactjs.org/) integration.
 
 As of [Tangram v0.12.0](https://github.com/tangrams/tangram/releases/tag/v0.12.0), Tangram is bundle-able. To use older versions of Tangram with JavaScript bundling workflows, see the appendix below.
 
